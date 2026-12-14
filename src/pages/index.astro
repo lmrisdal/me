@@ -98,7 +98,14 @@ const sections = [{id:'home',label:'Overview'}, {id:'experience',label:'Experien
       </section>
       <section id="projects" class="chapter projects-section" aria-labelledby="projects-title">
         <header class="chapter-heading reveal"><span class="mono section-number">02 / AFTER HOURS</span><h2 id="projects-title">Side quests<span class="accent">.</span></h2><p>Small tools.<br/>Very personal problems.</p></header>
-        {projects.map((project,i)=><article class={`project project-${i} reveal`}><div class="project-info"><p class="mono">0{i+1} / {project.category}</p><h3>{project.name}</h3><p class="project-description">{project.detail}</p><div class="project-links"><a class="inline-link" href={project.url}>Explore repository <span>↗</span></a><span class="mono">{project.language} / OPEN SOURCE</span></div></div><div class="project-demo">{i===0?<div class="controller-demo"><div class="chord-keys" aria-hidden="true"><span>LB</span><b>+</b><span>RB</span><b>+</b><span>A</span></div><div class="demo-line"></div><p class="mono">BUTTONS IN. POSSIBILITIES OUT.</p><button class="demo-button" type="button" data-demo="chord" aria-label="Try the chordio animation">Try a chord <span>↵</span></button><p class="demo-result mono" data-result="chord" aria-live="polite">DEMO / WAITING FOR INPUT</p></div>:<div class="tv-demo"><div class="tv-screen"><span class="tv-power" aria-hidden="true">◉</span><span class="mono">HDMI 01</span></div><div class="tv-stand"></div><button class="demo-button" type="button" data-demo="tv" aria-pressed="false">Wake display <span>↗</span></button><p class="demo-result mono" data-result="tv" aria-live="polite">INTERACTIVE PREVIEW / STANDBY</p></div>}</div></article>)}
+        {projects.map((project,i)=><article class={`project project-${i} reveal`}><div class="project-info"><p class="mono">0{i+1} / {project.category}</p><h3>{project.name}</h3><p class="project-description">{project.detail}</p><div class="project-links"><a class="inline-link" href={project.url}>Explore repository <span>↗</span></a><span class="mono">{project.language} / OPEN SOURCE</span></div></div><div class="project-demo">{project.demo==='plan'?<div class="plan-demo"><div class="terminal" aria-hidden="true"><p class="mono term-file">vindu.yaml</p><pre class="mono">packages:
+  winget:
+    Git.Git: true
+settings:
+  taskbar:
+    alignment: left
+  explorer:
+    showHidden: true</pre><div class="term-output mono"><p class="term-prompt">&gt; vindu plan</p><p class="add">+ package winget:Git.Git: install</p><p class="change">~ taskbar.alignment: center → left</p><p class="change">~ explorer.showHidden: false → true</p></div></div><button class="demo-button" type="button" data-demo="plan">Run vindu plan <span>↵</span></button><p class="demo-result mono" data-result="plan" aria-live="polite">DEMO / CONFIG LOADED</p></div>:<div class="bus-demo"><ul class="queue-list mono" aria-hidden="true"><li><span>orders</span><b data-count="active">12</b><b class="dlq" data-count="dlq">3 DLQ</b></li><li><span>invoices</span><b>4</b><b class="dlq zero">0 DLQ</b></li><li><span>notifications</span><b>27</b><b class="dlq zero">0 DLQ</b></li></ul><button class="demo-button" type="button" data-demo="bus">Resend dead-letters <span>↻</span></button><p class="demo-result mono" data-result="bus" aria-live="polite">DEMO / 3 MESSAGES DEAD-LETTERED</p></div>}</div></article>)}
         <a class="inline-link" href={`${profile.github}?tab=repositories`}>More experiments on GitHub <span>↗</span></a>
       </section>
       <section id="about" class="chapter about-section" aria-labelledby="about-title"><div class="about-top reveal"><span class="mono section-number">03 / THE HUMAN PART</span><p>I’m Lars, a developer in Oslo. I lead frontend development at Evidi, and spend some of my time outside work exploring Linux, gamepads, and better couch gaming setups.</p></div><div class="contact-composition reveal"><p class="mono">HAVE SOMETHING IN MIND?</p><h2 id="about-title">LET’S<br/><a href="mailto:lars@risdal.me">CONNECT<span class="accent">↗</span></a></h2></div><footer><span class="mono">© {new Date().getFullYear()} LARS MARTIN RISDAL</span><a href={profile.github}>GitHub ↗</a><a href="#home">Back to the surface ↑</a></footer></section>
@@ -125,24 +132,27 @@ const sections = [{id:'home',label:'Overview'}, {id:'experience',label:'Experien
       addEventListener('scroll', schedulePosition, { passive: true });
       addEventListener('resize', schedulePosition);
       updatePosition();
-      const chord = document.querySelector<HTMLButtonElement>('[data-demo="chord"]');
-      let chordTimer: ReturnType<typeof setTimeout>;
-      chord?.addEventListener('click', () => {
-        const container = chord.closest('.controller-demo');
-        container?.classList.add('fired');
-        const result = document.querySelector('[data-result="chord"]');
-        if (result) result.textContent = 'DEMO / CHORD DETECTED → ACTION LAUNCHED';
-        clearTimeout(chordTimer);
-        chordTimer = setTimeout(() => container?.classList.remove('fired'), 1000);
+      const plan = document.querySelector<HTMLButtonElement>('[data-demo="plan"]');
+      plan?.addEventListener('click', () => {
+        const container = plan.closest('.plan-demo');
+        container?.classList.remove('planned');
+        void (container as HTMLElement | null)?.offsetWidth;
+        container?.classList.add('planned');
+        const result = document.querySelector('[data-result="plan"]');
+        if (result) result.textContent = 'DEMO / 3 TO CHANGE, 1 ALREADY OK, 0 FAILED';
       });
-      const television = document.querySelector<HTMLButtonElement>('[data-demo="tv"]');
-      television?.addEventListener('click', () => {
-        const on = television.getAttribute('aria-pressed') !== 'true';
-        television.setAttribute('aria-pressed', String(on));
-        television.closest('.tv-demo')?.classList.toggle('powered', on);
-        television.innerHTML = on ? 'Sleep display <span>↘</span>' : 'Wake display <span>↗</span>';
-        const result = document.querySelector('[data-result="tv"]');
-        if (result) result.textContent = on ? 'INTERACTIVE PREVIEW / CONNECTED TO HDMI 01' : 'INTERACTIVE PREVIEW / STANDBY';
+      const bus = document.querySelector<HTMLButtonElement>('[data-demo="bus"]');
+      bus?.addEventListener('click', () => {
+        const container = bus.closest('.bus-demo');
+        const resent = !container?.classList.contains('resent');
+        container?.classList.toggle('resent', resent);
+        const active = container?.querySelector('[data-count="active"]');
+        const dlq = container?.querySelector('[data-count="dlq"]');
+        if (active) active.textContent = resent ? '15' : '12';
+        if (dlq) { dlq.textContent = resent ? '0 DLQ' : '3 DLQ'; dlq.classList.toggle('zero', resent); }
+        bus.innerHTML = resent ? 'Reset demo <span>↺</span>' : 'Resend dead-letters <span>↻</span>';
+        const result = document.querySelector('[data-result="bus"]');
+        if (result) result.textContent = resent ? 'DEMO / 3 MESSAGES RESENT TO ORDERS' : 'DEMO / 3 MESSAGES DEAD-LETTERED';
       });
     </script>
   </body>

@@ -8,25 +8,24 @@ export const profile = {
 };
 export const projects = [
   {
-    name: "chordio",
-    category: "LINUX · GAMEPAD TOOLING",
-    description:
-      "Your controller. A few buttons. A whole lot of possibilities.",
+    name: "Vindu",
+    category: "WINDOWS · DECLARATIVE CONFIG",
+    description: "One YAML file. One Windows machine. Exactly how you like it.",
     detail:
-      "A gamepad chord launcher for Linux. Turn button combinations into shortcuts for your couch gaming setup.",
-    language: "Go",
-    url: "https://github.com/lmrisdal/chordio",
-    icon: "gamepad",
+      "Set up a Windows machine declaratively from a YAML file. Apps, system settings and debloat tweaks, planned and applied like infrastructure as code.",
+    language: "Rust",
+    url: "https://github.com/lmrisdal/Vindu",
+    demo: "plan",
   },
   {
-    name: "lgctl",
-    category: "LINUX / STEAMOS · TV CONTROL",
-    description: "A little less remote. A little more control.",
+    name: "Swiftbus",
+    category: "MACOS · AZURE SERVICE BUS",
+    description: "Dead letters, back from the dead.",
     detail:
-      "Control an LG webOS TV from Linux or SteamOS. Wake on resume, sleep on suspend, and switch HDMI inputs.",
-    language: "Go",
-    url: "https://github.com/lmrisdal/lgctl",
-    icon: "tv",
+      "A fast, native macOS app for Azure Service Bus. Browse queues, topics and dead-letters, group failures by reason, then repair, resend or delete.",
+    language: "Swift",
+    url: "https://github.com/lmrisdal/Swiftbus",
+    demo: "bus",
   },
 ];
 export const experience = [
