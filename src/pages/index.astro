@@ -3,17 +3,17 @@ import '../styles/global.css';
 import { profile, projects, experience } from '../data/portfolio';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(`${base}/`, Astro.site);
-const sections = [{id:'home',label:'Overview'}, {id:'experience',label:'Experience'}, {id:'projects',label:'Projects'}, {id:'about',label:'Connect'}];
+const year = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Lars Martin Risdal — Lead Developer at Evidi, based in Oslo. Frontend development, open-source tools, and a few side quests." />
-    <meta name="theme-color" content="#efefea" />
+    <meta name="description" content="Lars Martin Risdal — Lead Developer at Evidi, based in Oslo. Frontend development and open-source tools." />
+    <meta name="theme-color" content="#fbfbf9" />
     <meta property="og:title" content="Lars Martin Risdal · Developer" />
-    <meta property="og:description" content="Frontend by day. Open-source side quests after hours. A developer's little corner of the internet." />
+    <meta property="og:description" content="Lead Developer at Evidi in Oslo. Frontend development and open-source tools." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <link rel="canonical" href={canonical} />
@@ -31,7 +31,7 @@ const sections = [{id:'home',label:'Overview'}, {id:'experience',label:'Experien
         const apply = () => {
           const dark = preference === 'dark' || (preference === 'system' && system.matches);
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#09090c' : '#efefea');
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#141416' : '#fbfbf9');
           const button = document.getElementById('theme-control');
           if (button) {
             const labels = { system: 'Follow system', light: 'Light', dark: 'Dark' };
@@ -62,76 +62,97 @@ const sections = [{id:'home',label:'Overview'}, {id:'experience',label:'Experien
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="reading-progress" aria-hidden="true"></div>
-    <aside class="rail">
-      <a class="monogram" href="#home" aria-label="Lars Martin Risdal, home">LR<span>_</span></a>
-      <nav aria-label="Sections">{sections.map((section,i)=><a href={`#${section.id}`} data-nav={section.id}><span class="nav-index">0{i}</span><span>{section.label}</span><span class="nav-indicator" aria-hidden="true">↗</span></a>)}</nav>
-      <div class="rail-bottom"><a href={profile.github} aria-label="GitHub profile">GH ↗</a><span class="rail-note">OSLO / NORWAY</span><button id="theme-control" class="theme-control" type="button" data-mode="system" aria-label="Theme: Follow system. Switch to Light." title="Theme: Follow system. Switch to Light." hidden><svg data-mode-icon="system" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v4h4v12h-4v4H6v-4H2V6h4z" fill="#eef3f5"/><path d="M18 6h4v12h-4v4H6v-4z" fill="#080d14"/><path d="M6 2h12v4h4v12h-4v4H6v-4H2V6h4z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg data-mode-icon="light" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path d="M10 0h4v4h-4zM10 20h4v4h-4zM0 10h4v4H0zM20 10h4v4h-4zM6 6h12v12H6zM3 3h3v3H3zM18 3h3v3h-3zM3 18h3v3H3zM18 18h3v3h-3z" fill="currentColor"/></svg><svg data-mode-icon="dark" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path d="M9 2H5v3H2v12h3v3h12v-3h3v-4h-7v-3H9z" fill="currentColor"/></svg></button></div>
-    </aside>
+    <header class="site-header">
+      <a class="home-link" href="#main">Lars Martin Risdal</a>
+      <nav aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">About</a>
+        <button id="theme-control" class="theme-control" type="button" data-mode="system" aria-label="Theme: Follow system. Switch to Light." title="Theme: Follow system. Switch to Light." hidden>
+          <svg data-mode-icon="system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+          <svg data-mode-icon="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg data-mode-icon="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </header>
     <main id="main">
-      <section id="home" class="hero chapter" aria-labelledby="intro-title">
-        <div class="hero-top mono"><span>PORTFOLIO / {new Date().getFullYear()}</span></div>
-        <div class="signal" aria-hidden="true">
-          <svg class="circuit" viewBox="0 0 500 500" fill="none">
-            <defs><pattern id="circuit-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="currentColor" stroke-opacity=".08"/></pattern></defs>
-            <path d="M0 0h500v500H0z" fill="url(#circuit-grid)"/>
-            <g class="circuit-traces" stroke="currentColor" stroke-width="1">
-              <path d="M20 100h110l70 70h70l70-70h140M0 150h105l70 70h135l55-55h135M30 410l110-110h90l80-80h95l95-95M75 500V380l75-75V170l80-80V0M290 500V380l70-70V190l65-65V0M500 375H380l-70-70H195l-65 65H0M500 425H355l-70-70h-75l-90 90H0"/>
-            </g>
-            <g class="circuit-pulses" stroke="currentColor" stroke-width="2" pathLength="100">
-              <path pathLength="100" d="M0 150h105l70 70h135l55-55h135"/>
-              <path pathLength="100" d="M30 410l110-110h90l80-80h95l95-95"/>
-              <path pathLength="100" d="M290 500V380l70-70V190l65-65V0"/>
-            </g>
-            <g fill="var(--bg)" stroke="currentColor"><path d="M207 239h66v66h-66z"/><path d="M215 247h50v50h-50z" stroke-opacity=".35"/></g>
-            <path d="m230 261-10 11 10 11m20-22 10 11-10 11" stroke="currentColor" stroke-width="2"/>
-            <g fill="currentColor"><path d="M101 146h8v8h-8zM306 216h8v8h-8zM356 306h8v8h-8zM126 96h8v8h-8zM146 166h8v8h-8zM351 421h8v8h-8z"/></g>
-          </svg>
-        </div>
-        <div class="hero-title"><p class="mono kicker"><span class="live-dot"></span> LEAD DEVELOPER @ EVIDI</p><h1 id="intro-title"><span>LARS</span><span class="name-outline">MARTIN</span><span>RISDAL<span class="accent">.</span></span></h1></div>
-        <div class="hero-bottom"><p>Making the web work.<br/>Making room for curiosity.</p><a class="round-link" href="#experience"><span>Explore the work</span><span class="arrow-circle" aria-hidden="true">↓</span></a><span class="mono hero-counter">SCROLL TO DISCOVER / 01</span></div>
+      <section class="intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">Lars Martin Risdal</h1>
+        <p class="lede">{profile.role} at {profile.company}, based in {profile.location}. I lead frontend development, and build open-source tools in my spare time.</p>
+        <p class="links"><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href="mailto:lars@risdal.me">lars@risdal.me</a></p>
       </section>
-      <section id="experience" class="chapter career-section" aria-labelledby="career-title">
-        <header class="chapter-heading reveal"><span class="mono section-number">01 / THE DAY JOB</span><h2 id="career-title">Experience<span class="accent">_</span></h2><p>From writing the code<br/>to leading the frontend.</p></header>
-        <div class="career-track">{experience.map((company,i)=><article class="company reveal"><div class="company-label"><span class="mono">{company.period}</span><h3><a href={company.url}>{company.company} ↗</a></h3><span class="company-number" aria-hidden="true">0{i+1}</span></div><div class="roles">{company.roles.map(role=><div class="role"><span class="timeline-dot" aria-hidden="true"></span><p class="mono role-date">{role.dates}</p><h4>{role.title}</h4>{role.description&&<p>{role.description}</p>}{role.skills&&<span class="mono skills">{role.skills}</span>}</div>)}</div></article>)}</div>
-        <a class="inline-link" href={profile.linkedin}>The full story on LinkedIn <span>↗</span></a>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        {experience.map(company => (
+          <article class="company">
+            <div class="company-head">
+              <h3><a href={company.url}>{company.company}</a></h3>
+              <span class="meta">{company.period.replace('—', '–').replace('NOW', 'Now')}</span>
+            </div>
+            <ul class="roles">
+              {company.roles.map(role => (
+                <li>
+                  <div class="role-head"><h4>{role.title}</h4><span class="meta">{role.dates.replace('—', '–')}</span></div>
+                  {role.description && <p>{role.description}</p>}
+                  {role.skills && <p class="meta">{role.skills}</p>}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+        <p><a class="more" href={profile.linkedin}>Full history on LinkedIn →</a></p>
       </section>
-      <section id="projects" class="chapter projects-section" aria-labelledby="projects-title">
-        <header class="chapter-heading reveal"><span class="mono section-number">02 / AFTER HOURS</span><h2 id="projects-title">Side quests<span class="accent">.</span></h2><p>Small tools.<br/>Very personal problems.</p></header>
-        {projects.map((project,i)=><article class={`project project-${i} reveal`}><div class="project-info"><p class="mono">0{i+1} / {project.category}</p><h3>{project.name}</h3><p class="project-description">{project.detail}</p><div class="project-links"><a class="inline-link" href={project.url}>Explore repository <span>↗</span></a><span class="mono">{project.language} / OPEN SOURCE</span></div></div><div class="project-demo">{project.demo==='plan'?<div class="plan-demo"><div class="terminal" aria-hidden="true"><p class="mono term-file">vindu.yaml</p><pre class="mono">packages:
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Side projects</h2>
+        {projects.map(project => (
+          <article class="project">
+            <div class="project-head">
+              <h3><a href={project.url}>{project.name}</a></h3>
+              <span class="meta">{project.language}</span>
+            </div>
+            <p>{project.detail}</p>
+            <div class="project-demo">
+              {project.demo === 'plan' ? (
+                <div class="plan-demo">
+                  <div class="terminal" aria-hidden="true"><p class="term-file">vindu.yaml</p><pre>packages:
   winget:
     Git.Git: true
 settings:
   taskbar:
     alignment: left
   explorer:
-    showHidden: true</pre><div class="term-output mono"><p class="term-prompt">&gt; vindu plan</p><p class="add">+ package winget:Git.Git: install</p><p class="change">~ taskbar.alignment: center → left</p><p class="change">~ explorer.showHidden: false → true</p></div></div><button class="demo-button" type="button" data-demo="plan">Run vindu plan <span>↵</span></button><p class="demo-result mono" data-result="plan" aria-live="polite">DEMO / CONFIG LOADED</p></div>:<div class="bus-demo"><ul class="queue-list mono" aria-hidden="true"><li><span>orders</span><b data-count="active">12</b><b class="dlq" data-count="dlq">3 DLQ</b></li><li><span>invoices</span><b>4</b><b class="dlq zero">0 DLQ</b></li><li><span>notifications</span><b>27</b><b class="dlq zero">0 DLQ</b></li></ul><button class="demo-button" type="button" data-demo="bus">Resend dead-letters <span>↻</span></button><p class="demo-result mono" data-result="bus" aria-live="polite">DEMO / 3 MESSAGES DEAD-LETTERED</p></div>}</div></article>)}
-        <a class="inline-link" href={`${profile.github}?tab=repositories`}>More experiments on GitHub <span>↗</span></a>
+    showHidden: true</pre><div class="term-output"><p class="term-prompt">&gt; vindu plan</p><p class="add">+ package winget:Git.Git: install</p><p class="change">~ taskbar.alignment: center → left</p><p class="change">~ explorer.showHidden: false → true</p></div></div>
+                  <div class="demo-bar"><button class="demo-button" type="button" data-demo="plan">Run vindu plan</button><p class="demo-result" data-result="plan" aria-live="polite">Config loaded</p></div>
+                </div>
+              ) : (
+                <div class="bus-demo">
+                  <ul class="queue-list" aria-hidden="true">
+                    <li><span>orders</span><b data-count="active">12</b><b class="dlq" data-count="dlq">3 DLQ</b></li>
+                    <li><span>invoices</span><b>4</b><b class="dlq zero">0 DLQ</b></li>
+                    <li><span>notifications</span><b>27</b><b class="dlq zero">0 DLQ</b></li>
+                  </ul>
+                  <div class="demo-bar"><button class="demo-button" type="button" data-demo="bus">Resend dead-letters</button><p class="demo-result" data-result="bus" aria-live="polite">3 messages dead-lettered</p></div>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+        <p><a class="more" href={`${profile.github}?tab=repositories`}>More on GitHub →</a></p>
       </section>
-      <section id="about" class="chapter about-section" aria-labelledby="about-title"><div class="about-top reveal"><span class="mono section-number">03 / THE HUMAN PART</span><p>I’m Lars, a developer in Oslo. I lead frontend development at Evidi, and spend some of my time outside work exploring Linux, gamepads, and better couch gaming setups.</p></div><div class="contact-composition reveal"><p class="mono">HAVE SOMETHING IN MIND?</p><h2 id="about-title">LET’S<br/><a href="mailto:lars@risdal.me">CONNECT<span class="accent">↗</span></a></h2></div><footer><span class="mono">© {new Date().getFullYear()} LARS MARTIN RISDAL</span><a href={profile.github}>GitHub ↗</a><a href="#home">Back to the surface ↑</a></footer></section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">About</h2>
+        <p>I’m Lars, a developer in Oslo. Outside work I spend time exploring Linux, gamepads, and better couch gaming setups.</p>
+        <p>Have something in mind? Send me an email at <a href="mailto:lars@risdal.me">lars@risdal.me</a>.</p>
+      </section>
     </main>
+    <footer class="site-footer">
+      <span>© {year} Lars Martin Risdal</span>
+      <a href="#main">Back to top ↑</a>
+    </footer>
     <script>
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const reveals = document.querySelectorAll('.reveal');
-      const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('in-view'); revealObserver.unobserve(entry.target); }
-      }), { threshold: 0.08 });
-      reveals.forEach(element => { if (!reducedMotion.matches) element.classList.add('will-reveal'); revealObserver.observe(element); });
-      const chapters = [...document.querySelectorAll<HTMLElement>('.chapter')];
-      let scheduled = false;
-      const updatePosition = () => {
-        const distance = document.documentElement.scrollHeight - innerHeight;
-        document.documentElement.style.setProperty('--progress', String(distance > 0 ? scrollY / distance : 0));
-        const current = [...chapters].reverse().find(section => section.getBoundingClientRect().top <= innerHeight * .45) || chapters[0];
-        document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach(link => {
-          if (link.dataset.nav === current.id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
-        });
-        scheduled = false;
-      };
-      const schedulePosition = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updatePosition); } };
-      addEventListener('scroll', schedulePosition, { passive: true });
-      addEventListener('resize', schedulePosition);
-      updatePosition();
       const plan = document.querySelector<HTMLButtonElement>('[data-demo="plan"]');
       plan?.addEventListener('click', () => {
         const container = plan.closest('.plan-demo');
@@ -139,7 +160,7 @@ settings:
         void (container as HTMLElement | null)?.offsetWidth;
         container?.classList.add('planned');
         const result = document.querySelector('[data-result="plan"]');
-        if (result) result.textContent = 'DEMO / 3 TO CHANGE, 1 ALREADY OK, 0 FAILED';
+        if (result) result.textContent = '3 to change, 1 already OK, 0 failed';
       });
       const bus = document.querySelector<HTMLButtonElement>('[data-demo="bus"]');
       bus?.addEventListener('click', () => {
@@ -150,9 +171,9 @@ settings:
         const dlq = container?.querySelector('[data-count="dlq"]');
         if (active) active.textContent = resent ? '15' : '12';
         if (dlq) { dlq.textContent = resent ? '0 DLQ' : '3 DLQ'; dlq.classList.toggle('zero', resent); }
-        bus.innerHTML = resent ? 'Reset demo <span>↺</span>' : 'Resend dead-letters <span>↻</span>';
+        bus.textContent = resent ? 'Reset demo' : 'Resend dead-letters';
         const result = document.querySelector('[data-result="bus"]');
-        if (result) result.textContent = resent ? 'DEMO / 3 MESSAGES RESENT TO ORDERS' : 'DEMO / 3 MESSAGES DEAD-LETTERED';
+        if (result) result.textContent = resent ? '3 messages resent to orders' : '3 messages dead-lettered';
       });
     </script>
   </body>
